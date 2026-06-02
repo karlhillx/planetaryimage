@@ -15,7 +15,7 @@ class BandSequentialDecoder(object):
 
     def decode(self, stream):
         if self.compression:
-            data = numpy.fromstring(stream.read(self.size*self.sample_bytes), self.dtype)
+            data = numpy.frombuffer(stream.read(self.size*self.sample_bytes), self.dtype)
         else:
             data = numpy.fromfile(stream, self.dtype, self.size)
         return data.reshape(self.shape)
